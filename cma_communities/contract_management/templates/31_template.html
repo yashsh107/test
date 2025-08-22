@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Management Agreement</title>
+    <style>
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-bold.ttf") format("truetype");
+        font-weight: bold;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-italic.ttf") format("truetype");
+        font-weight: normal;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-bolditalic.ttf") format("truetype");
+        font-weight: bold;
+        font-style: italic;
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.4;
+        margin: 1in; /* Standard margin for document */
+        color: #000;
+        background-color: white;
+      }
+
+      .title {
+        font-size: 1.1rem;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      p {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+
+      .dynamic-field {
+        font-weight: bold;
+      }
+
+      .signature-section {
+        margin-top: 30px;
+        page-break-inside: avoid;
+      }
+      .signature-line {
+        margin: 20px 0;
+        width: 100%;
+      }
+
+      .signature-line input {
+        border: none;
+        border-bottom: 1px solid black;
+        width: 250px;
+      }
+
+      .bold {
+        font-weight: bold;
+      }
+
+      /* .witnesseth {
+        text-align: center;
+        margin: 20px 0;
+        letter-spacing: 3px;
+      } */
+
+      .no-margin {
+        margin: 0;
+      }
+
+      /* Print specific adjustments */
+      @media print {
+        body {
+          margin: 0.4in; /* Smaller margins for printing */
+          font-size: 10pt; /* Slightly smaller font for printing */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <p class="title text-center bold">ADDENDUM TO MANAGEMENT AGREEMENT</p>
+    <p>
+      THIS ADDENDUM to the Management Agreement being made and entered to be
+      effective as of the FIRST day of <span class="dynamic-field">{{start_month}} {{start_year}}</span>, by and between <span class="dynamic-field">{{association_name}}</span>, an incorporated
+      association (hereinafter called the “Association”), and Community
+      Management Associates, Inc., a Georgia Corporation (hereinafter called the
+      “Agent” or CMA), simultaneous with the execution of the Management
+      Agreement between the Association and Agent.
+    </p>
+
+    <p class="text-center no-margin">WITNESSETH</p>
+
+    <p>
+      For and in consideration of the mutual covenants and benefits provided for
+      herein and for other good and valuable consideration, the receipt and
+      sufficiency of which are hereby acknowledged by the parties hereto, the
+      parties do hereby agree as follows:
+    </p>
+
+    <p class="text-center no-margin">1.</p>
+
+    <p>
+      ARTICLE V: Management of the Development Section F, Paragraph (1) of the
+      Management Agreement is hereby amended to include the following:
+    </p>
+
+    <p class="bold">
+      Full-Service On-site Management with <span class="dynamic-field">{{virtual_manager_meetings_per_year_in_words}} 
+      ({{virtual_manager_meetings_per_year}})</span> virtual and <span class="dynamic-field">{{in_person_manager_meetings_per_year_in_words}} 
+      ({{in_person_manager_meetings_per_year}})</span> in-person Manager {{meeting_text}} per year with <span class="dynamic-field">{{additional_meeting}}</span> Manager attendance to the Annual Meeting
+      and <span><span class="dynamic-field">{{property_inspection_count_in_words}} ({{property_inspection_count}})</span> 
+      property {{drive_text}} <span class="dynamic-field">{{property_inspection_frequency}}. &nbsp;${{monthly_management_fee}}</span> per month.
+    </p>
+
+    <p>
+      As well as ongoing administrative support pass through charges completed
+      by CMA's main office that will be invoiced monthly as miscellaneous
+      expenses. CMA reserves the right to adjust ancillary charges as needed.
+    </p>
+
+    <p>
+      This Addendum is hereby agreed to the parties as shown by their signatures
+      below.
+    </p>
+
+    <div class="signature-section">
+      <div style="margin: 2rem 0" class="signature-line">
+        <span class="dynamic-field">{{association_name}}</span>
+      </div>
+      <div class="signature-line">
+        By: ___________________________ &nbsp;&nbsp;&nbsp; Date:
+        __________________
+      </div>
+      <div class="signature-line">
+        Print Name: ___________________________________________
+      </div>
+      <div class="signature-line" style="margin-top: 30px">
+        COMMUNITY MANAGEMENT ASSOCIATES, INC.<br />Firm # H-19777
+      </div>
+      <!-- Place Signature Image Here -->
+      <div>
+        <img
+        src="https://cma-production-bucket.s3.amazonaws.com/media/template_image/image2.jpg"
+        alt="CMA Signature Placeholder"
+        style="width: 250px"
+      />
+      </div>
+      <div class="signature-line">
+        Michele Richards, PCAM<br />COO<br />Agent # 272502
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1154 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Management Agreement</title>
+    <style>
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman.ttf") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-bold.ttf") format("truetype");
+        font-weight: bold;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-italic.ttf") format("truetype");
+        font-weight: normal;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: "Times New Roman";
+        src: url("{{ FONT_BASE_URL }}times-new-roman-bolditalic.ttf") format("truetype");
+        font-weight: bold;
+        font-style: italic;
+      }
+      body {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 12pt;
+        line-height: 1.4;
+        margin: 1in; /* Standard margin for document */
+        color: #000;
+        background-color: white;
+      }
+      .top-logo {
+        display: block;
+        margin: 0 auto 30px auto; /* Center the logo and add margin below */
+        max-width: 300px; /* Adjust size as needed */
+        height: auto;
+      }
+      /* Header styling for state and county */
+      .header {
+        text-align: start;
+
+        margin-bottom: 20px;
+      }
+      /* Main title of the agreement */
+      .title {
+        text-align: center;
+        font-weight: bold;
+        font-size: 14pt;
+        margin-bottom: 15px; /* Reduced margin for closer title/subtitle */
+      }
+      /* Subtitle/description below the main title */
+      .subtitle {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      /* Styling for dynamic content placeholders */
+      .dynamic-field {
+        font-weight: bold;
+      }
+      /* Underline text utility */
+      .underline {
+        text-decoration: underline;
+      }
+      .bold {
+        font-weight: bold;
+      }
+      /* "WITNESSETH" section styling */
+      .witnesseth {
+        text-align: center;
+        margin: 20px 0;
+        letter-spacing: 3px;
+      }
+      /* Article headers, underlined and bold */
+      .article-header {
+        text-decoration: underline;
+        margin: 15px 0 10px 0;
+        text-align: center;
+      }
+      div {
+        text-align: justify;
+        text-justify: inter-word;
+        margin-bottom: 10px;
+      }
+      /* Security disclaimer text styling */
+      .security-disclaimer {
+        margin: 20px 0;
+        font-weight: bold;
+      }
+      ol li {
+        margin-bottom: 10px;
+        text-align: justify;
+        text-justify: inter-word;
+      }
+      table tbody tr td {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+      /* Forces a page break after the element */
+      .page-break {
+        page-break-after: always;
+      }
+      .exhibit-image {
+        max-width: 100%;
+        height: auto;
+      }
+      .upper {
+        text-transform : uppercase;
+      }
+      /* Print specific adjustments */
+      @media print {
+        body {
+          margin: 0.5in; /* Smaller margins for printing */
+          font-size: 11pt; /* Slightly smaller font for printing */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      STATE OF MISSISSIPPI<br />
+      COUNTY OF <span class="dynamic-field upper">{{county}}</span>
+    </div>
+
+    <div class="title">
+      <strong>MANAGEMENT AGREEMENT</strong>
+    </div>
+
+    <div>
+      THIS AGREEMENT made and entered into to be effective as of the first day
+      of
+      <span class="dynamic-field">{{start_month}}</span>
+      <span class="dynamic-field"> {{start_year}}</span>, by and
+      between <span class="dynamic-field"> {{association_name}}</span>, a Mississippi nonprofit
+      corporation (hereinafter called the "Association"), and COMMUNITY
+      MANAGEMENT ASSOCIATES, INC., a Georgia Corporation (hereinafter called the
+      "Agent" or CMA).
+    </div>
+
+    <div class="witnesseth">W I T N E S S E T H:</div>
+
+    <div>
+      FOR AND IN CONSIDERATION of the mutual covenants and benefits provided for
+      herein and for other good and valuable consideration, the receipt and
+      sufficiency of which are hereby acknowledged by the parties hereto, the
+      parties do hereby agree as follows:
+    </div>
+
+    <div class="article-header">
+      ARTICLE I: Definitions Used in this Agreement
+    </div>
+    <ol type="A">
+      <li>
+        The term "Association" shall mean its successors and assigns, acting on
+        behalf of the owners in accordance with the Documents filed on record
+        for <span class="dynamic-field"> {{association_name}} </span>
+      </li>
+      <li>
+        The term "Board of Directors" or "Board" shall mean the Board of
+        Directors of the Association, the members of which shall be elected from
+        time to time as provided in the Association Documents.
+      </li>
+      <li>
+        The term "Documents" shall mean the recorded Declaration of Protective
+        Covenants Conditions Restrictions and Easements, Articles of
+        Incorporation, By-Laws, Mississippi Nonprofit Corporation Act, plats of
+        survey, architectural plans, specifications and other documents related
+        to the Association and Development.
+      </li>
+      <li>
+        The term "Development" shall mean that development known as
+        <span class="dynamic-field"> {{association_name}}</span>,
+        located in the State of Mississippi, County of
+        <span class="dynamic-field">{{county}}</span>, and consisting of
+        <span class="dynamic-field">
+          {{no_of_properties}}
+        </span>
+        units.
+      </li>
+      <li>
+        The term "Owner" shall mean any person or persons described in the
+        Documents as being the Owner of record of any lot or unit (as defined in
+        the Documents) in the Development.
+      </li>
+      <li>
+        The term "Agent" shall be Community Management Associates, Inc. (CMA),
+        and its employees.
+      </li>
+      <li>
+        The term "Association Manager" or “Manager” shall mean a full-time
+        employee of the Agent. His/ her duties shall include overall
+        responsibility for the performance of this Agreement.
+      </li>
+    </ol>
+    <div class="article-header">ARTICLE II: Appointment</div>
+    <div>
+      The Association hereby appoints, and the Agent hereby accepts appointment,
+      on the terms and conditions hereafter provided, as exclusive Management
+      Agent of the Association.
+    </div>
+    <div class="article-header">ARTICLE III: Terms of this Agreement</div>
+    <ol type="A">
+      <li>
+        This Agreement shall become effective on the first day of
+        <span class="dynamic-field"> {{start_month}} </span>
+        <span class="dynamic-field"> {{start_year}} </span> and
+        shall continue in full force and effect for a <span class="dynamic-field">{{no_of_months_in_words}}</span> <span class="dynamic-field">({{no_of_months}})</span> month term or
+        until such time as proper notice of termination of this Agreement is
+        given. The Agent shall give a full accounting of all funds handled at
+        the time of termination and shall be entitled to all fees earned
+        pursuant to the terms of this Agreement through the time of termination.
+      </li>
+      <li>
+        Upon failure by either party to give the other thirty (30) days written
+        notice of the intention not to renew this Agreement, the Agreement shall
+        self-renew and continue in full force and effect for an additional
+        twelve (12) months. Notwithstanding the foregoing, this Agreement may be
+        cancelled at any time with or without cause by either party by giving
+        thirty (30) days written notice of termination to the other. Once proper
+        notification has been provided, the effective date of termination shall
+        be the last day of the month following completion of the thirty (30) day
+        notice period. The notice must be in writing addressed to the President
+        of CMA, or President of the Association. Upon the effective termination
+        date, an offboarding fee of Two Hundred and Fifty Dollars ($250.00) will
+        be charged to the Association. The Agent shall give a full accounting of
+        all funds handled at the time of termination and shall be entitled to
+        all fees earned pursuant to the terms of this Agreement through the
+        effective date of termination. As an exception to the above, the Agent
+        reserves the right to terminate the Agreement without notice if the
+        insurance requirements of this Agreement are not met.
+      </li>
+      <li>
+        All books, records, accounts and correspondence concerning the
+        Association shall be property of the Association at all times, including
+        upon termination of this Agreement.
+      </li>
+    </ol>
+    <div class="article-header">
+      ARTICLE IV: General Responsibility of Agent
+    </div>
+    <div>
+      The Agent fully understands that the function of the Association is the
+      operation and management of the Area of Common Responsibility (as defined
+      in the Documents, as amended) of the Association, and the enforcement of
+      the Documents. The Agent agrees to cooperate fully with the Board of
+      Directors in the performance of its duties as herein set forth.
+    </div>
+    <div class="article-header">ARTICLE V: Employees of Agent</div>
+    <div>
+      The Agent shall hire in its own name and at its sole cost and expense, all
+      managerial and administrative personnel necessary for the efficient
+      discharge of its duties hereunder. It is understood and agreed between the
+      parties that the Agent will be reimbursed by the Association for other
+      contractors hired by Agent for the benefit of the Association. Those
+      employees of the Agent who handle or are responsible for handling the
+      Association monies shall, in addition to Fidelity coverage carried by the
+      Association, be covered by employee dishonesty insurance in the amount of
+      Two Hundred Fifty Thousand Dollars ($250,000.00) or such higher amount as
+      may be required by applicable law.
+    </div>
+    <div class="article-header">ARTICLE VI: Management of the Development</div>
+    <div>
+      The management service to be performed under this Agreement and the manner
+      in which services are to be performed by the Agent are as follows:
+    </div>
+    <ol type="A">
+      <li>
+        General Matters:
+        <ol type="1">
+          <li>
+            The Manager assigned to the Development by Agent shall oversee the
+            day-to-day responsibility for the operation and maintenance of the
+            Development. The Manager is directly responsible for the
+            implementation, performance, and completion of all other portions of
+            this Agreement, and Manager will be fully supported by Agent. CMA
+            shall not perform, nor be expected to perform, the services which
+            would normally be performed by a construction manager and/or an
+            engineer on construction projects undertaken, or to be undertaken,
+            by the Association.
+            <ol type="i">
+              <li>
+                Manager will be available during the following hours: Monday
+                through Friday from 8:00 AM to 4:00 PM, except holidays.
+                “Holidays” is defined herein as being New Year’s Day, Martin
+                Luther King, Jr., Day, Memorial Day, Independence Day, Labor
+                Day, Thanksgiving Day, the Day after Thanksgiving, Christmas
+                Day, and one (1) Floating Holiday each year. In the event the
+                holiday falls on a Saturday, it shall be celebrated on Friday.
+                In the event the holiday falls on a Sunday, it shall be
+                celebrated on Monday.
+              </li>
+              <li>
+                The Manager shall visit the property
+                <span class="dynamic-field"
+                  >{{ property_inspection_count_in_words }}</span
+                >
+                (<span class="dynamic-field"
+                  >{{ property_inspection_count }}</span
+                >) {{times_text}}
+                <span class="dynamic-field"
+                  >{{property_inspection_frequency}}</span
+                >
+                to ensure compliance with all aspects of this Agreement and
+                shall report the findings to the President of the Board or
+                designee. These visits will take place, at the Manager's
+                discretion, between Monday and Friday between the hours of 8:00
+                AM to 4:00 PM.
+              </li>
+              <li>
+                Emergency procedures attached (Exhibit "A"). The Association is
+                responsible for all invoices that are generated from this
+                service.
+              </li>
+            </ol>
+          </li>
+          <li>
+            The Agent agrees to confer fully with the Board in the performance
+            of its duties as set forth herein and to have the Manager or the
+            Community Management Associates supervisor in attendance at the
+            Annual Association meeting and the Board meetings. Board meetings
+            must be completed by 8:00 PM and shall each not exceed one and
+            one-half (1.5) hours in length. Board meetings must be scheduled
+            Monday through Thursday and completed by 8:00 PM or Friday during
+            the hours of 8:00 AM to 4:00 PM. Any unused time shall not accrue to
+            any other month. If the one and-one-half (1.5) hour time frame is
+            exceeded, if meetings are not completed by 8:00 PM, or if the
+            Association wishes additional attendance time from the Manager or
+            the CMA Supervisor, then the Agent reserves the right to charge an
+            additional fee of One Hundred and Fifty Dollars ($150.00) per hour
+            for each occurrence for the Manager. Prior to additional fee being
+            levied the Manager will first inform the board of directors of
+            possible additional fee and the justification for additional fee.
+          </li>
+          <li>
+            The Agent shall oversee the maintenance of the equipment, buildings,
+            and grounds of the Development, not otherwise covered in detail in
+            this Agreement, in a manner acceptable to the Board. Any additional
+            functions which the Association desires the Agent to perform under
+            this Agreement will be added as special stipulations. Agent shall
+            cause the buildings, appurtenances and grounds of the Development to
+            be maintained according to standards acceptable to the Association's
+            Board of Directors, including but not limited to, roof surfaces,
+            exterior cleaning, painting and decorating of the common area, and
+            such other normal maintenance and repair work as may be necessary
+            subject to any limitations imposed by the Association’s Board of
+            Directors in addition to those contained herein.
+          </li>
+          <li>
+            The Agent shall promptly gather the information and file with the
+            Association’s insurance broker all claims or incidents of damage to
+            the common areas of the Development, property damage and/or personal
+            injury on the common areas of the Development, or other claim or
+            incident for which coverage may be afforded under the Association’s
+            hazard insurance, commercial liability insurance, fidelity coverage
+            or directors’ and officers’ liability insurance. The Agent shall
+            also prepare any reports required by such insurance company. The
+            Agent is authorized to settle such claims against the Association,
+            including executing proofs of loss, adjusting losses, signing
+            receipts, executing indemnification forms, and collecting money,
+            excluding litigation handled by Association’s legal counsel.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Monies of the Association:
+        <ol type="1">
+          <li>
+            The Agent shall provide complete and accurate accounting of all
+            funds received in the name of the Association and will make the
+            books of the Association available to the Board of Directors of the
+            Association at any time during normal business hours.
+          </li>
+          <li>
+            All monies collected, from whatever source, in the name of the
+            Association, are the property of the Association and will be
+            accounted for by the Agent and deposited in the bank account of the
+            Association.
+          </li>
+          <li>
+            The Agent shall manage the assets of the Association according to
+            the standards of good business practice and consistent with the
+            overall plan and direction of the Association. All accounts for the
+            Association shall be kept separate and apart from all other accounts
+            of the Agent, and there shall be no co-mingling of funds with
+            accounts of Agent or accounts of others. The Agent shall provide
+            monthly to the Board of Directors, not later than the twentieth
+            (20th) day of the month following the close of the previous month, a
+            complete accounting of all financial transactions, including a
+            balance sheet, income statement, owner’s receivables statement and a
+            list of all pre-paid/delinquent fees. These reports should cover all
+            deferred income, all monies collected, all monies disbursed together
+            with a reconciled bank statement showing the balance of cash on hand
+            in each bank account. During year end, the financials will be
+            delayed due to year end close out. Annually, at such time that the
+            Board may request in writing and at the expense of the Association,
+            said records, books and accounts may be audited by a Certified
+            Public Accountant whose report will be submitted to the Board. Agent
+            agrees to secure bids and assist the Board in the selection of an
+            Auditor.
+          </li>
+          <li>
+            If an investment or bank account is opened by the Board of
+            Directors, CMA will not assume any responsibility for this account.
+            The bank statements, along with details and/or instructions of any
+            transactions, must be emailed to CMA monthly to
+            bankstatements@cmacommunities.com. The account balance will be
+            reported on the balance sheet of the monthly financial package. This
+            information is needed by the fifth (5th) day of the month to be
+            recorded on the monthly financials.
+          </li>
+          <li>
+            The Agent shall establish and maintain, in a bank or banks whose
+            deposits are insured by the Federal Deposit Insurance Corporation,
+            in a manner to indicate the custodial nature thereof, a bank account
+            or accounts for the deposit of monies collected by the Agent in the
+            name of the Association for the operation and maintenance of the
+            Development. The Agent shall have the authority to draw thereon for
+            any payments to be made by Agent to discharge any liabilities or
+            obligations incurred pursuant to this Agreement and for the payment
+            of monthly fees to the Agent.
+          </li>
+          <li>
+            The above accounts will be maintained for and in the name of the
+            Association and shall include, but not be limited to, checking,
+            passbook savings, certificates of deposits, U.S. Treasury Bonds and
+            Notes, and purchased money certificates. Withdrawals or redemptions
+            against these accounts shall be upon the request of the Board.
+            Interest earned on these accounts shall be posted to the books of
+            the Association.
+          </li>
+          <li>
+            In the event that a petition in bankruptcy is filed by or against
+            the Agent, or in the event that Agent shall make an assignment for
+            the benefit of creditors or take advantage of any insolvency act,
+            Agent must give immediate notice to the Association and either party
+            may immediately terminate this Agreement. Agent hereby acknowledges
+            that funds held for the benefit of the Association are property of
+            the Association and shall not constitute, or be claimed, as an asset
+            of the Agent. In the event of bankruptcy, Agent will immediately
+            deliver and disburse to the Association all funds, accounts
+            receivable, and other things of value, both tangible and intangible,
+            of the Association.
+          </li>
+          <li>
+            A late fee equal to ten percent (10%) of the fee due will be charged
+            to the Association if the funds are not available in the
+            Association’s account on the due date. In the event the Association
+            fails to maintain sufficient funds in its operating account to pay
+            its regular operating expenses and the management fee, this
+            Agreement shall automatically be suspended and the Agent shall have
+            no further duties or obligations to the Association until such time
+            as the Association replenishes its operating account with sufficient
+            funds to enable the Agent to manage the Association’s property.
+          </li>
+          <li>
+            As a benefit to its clients, Agent may engage in agreements with
+            third parties to help subsidize, reduce or eliminate costs normally
+            incurred by the Association. Agent has various affiliations and
+            business arrangements, including certain financial institutions
+            (“Partner Institutions”) with which Agent has established
+            partnerships intended to secure the provision of reliable and
+            cost-efficient banking services for Agent’s client associations.
+            Under depository services agreements with the Partner Institutions,
+            in consideration for the maintenance of deposits by Agent’s clients,
+            the Partner Institution agrees to provide depository and commercial
+            banking services to Agent’s clients without charge and also provides
+            the Agent with cost renumeration for any additional account
+            maintenance costs incurred by Agent (i.e. deposit processing,
+            transaction reconciliations, exception processing, software
+            integrations, etc.). The Association acknowledges the disclosure of
+            the relationships, affiliations, and activities described above and
+            agrees that such relationships, affiliations, and activities do not
+            constitute a violation of this Agreement or a conflict of interest.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Expenses and Liabilities of the Association:
+        <ol type="1">
+          <li>
+            The Agent shall have the authority to make arrangements and
+            contracts for any item of repair or replacement to the common areas
+            provided the expense incurred shall not exceed the sum of Nine
+            Hundred and Fifty Dollars ($950.00) per item, except for contracted
+            services which shall be paid in accordance with the schedule
+            provided in the contract, provided Board approval is obtained. No
+            expenses exceeding Nine Hundred and Fifty Dollars ($950.00) will be
+            incurred unless specifically authorized by the Board, except those
+            emergency repairs involving danger to property or immediately
+            necessary for the preservation of property. Agent shall make
+            reasonable attempts to contact a member of the Board of Directors
+            prior to making emergency repairs; provided, however, if Agent is
+            unable to contact a Board Member after making reasonable efforts to
+            do so, the Agent may make emergency repairs without prior
+            authorization and shall notify a Board Member as soon as possible.
+          </li>
+          <li>
+            All liabilities of the Association remain with the Association and
+            the fact that the Agent takes the responsibility for making timely
+            payments to reduce such liabilities, does in no way make the Agent
+            directly responsible for those liabilities. The Agent's obligations
+            hereunder are expressly subject to the limitation set forth in
+            Article VI, Section C, subsection (8) herein.
+          </li>
+          <li>
+            The Agent shall bear the sole responsibility and cause to be
+            disbursed regularly and punctually all wages, fees, and other
+            compensation due and payable to personnel employed by Agent to
+            fulfill its obligations under this Agreement. The Agent shall
+            withhold from the employees' wages all income taxes, social
+            security, and other taxes now or in the future required by force of
+            law and shall pay over the sums to the proper authorities at or
+            before the due date of same.
+          </li>
+          <li>
+            The Agent shall, with the approval of the Board, make contracts for
+            water, electricity, gas fuel, oils, telephone, trash removal, pool
+            maintenance, and other such necessary services that the Board deems
+            necessary. All contracts shall be made in the name of the
+            Association. When taking bids and/or issuing purchase orders in the
+            name of the Association, the Agent will obtain the best possible
+            prices and terms consistent with good business practices. If
+            desired, all contracts other than utilities will require Agent to
+            obtain competitive bids on an annual basis. The Agent shall cause to
+            be disbursed regularly and punctually all sums due and payable by
+            the Association as operating expenses authorized to be incurred
+            under the terms of this Agreement from the funds deposited in the
+            operating account.
+          </li>
+          <li>
+            Payment for the following services will be made in a timely manner,
+            provided the Association has adequate funds to avoid penalties upon
+            presentation to the Agent of the bill: water/sewer, electricity,
+            grounds maintenance, pest control, garbage removal, and any other
+            services under contract to the Association. If penalties occur
+            because Agent has failed to make payments, Agent will be responsible
+            for such penalties; provided, however, the Agent has received the
+            bill at least seven (7) days prior to its due date. If Agent has not
+            received the bill in time to make payment without penalties, Agent
+            must provide documentation of the date the bill was received.
+            Community Management Associates, Inc., is not liable for any late
+            fees that might incur if the Board of Directors is the only
+            authorized signees on the bank accounts for the Association.
+          </li>
+          <li>
+            Agent shall provide the Association’s tax preparer all information
+            needed to file the Association’s tax returns in a timely manner. All
+            taxes accrued to the liability of the Association will be paid in a
+            timely manner or in time to take advantage of any discounts. Agent
+            shall submit the Association’s Annual Registration with the
+            Mississippi Secretary of State on or before the due date, together
+            with the required registration fee from the Association account.
+          </li>
+          <li>
+            The Agent shall use its best efforts to obtain competitive bids from
+            insurance companies, if practicable, and, subject to approval of the
+            Board, cause to be placed all forms of insurance needed to
+            adequately protect the Association, its officers, its members and
+            their mortgages, as their respective interests may appear,
+            including, but not limited to, public liability insurance.
+          </li>
+          <li>
+            The Association retains the right to incur or accrue any liabilities
+            it so desires; however, the Agent must be immediately notified of
+            any such action so that the books of record may be adjusted
+            accordingly.
+          </li>
+          <li>
+            Agent may utilize an online portal to ensure that third-party
+            vendors engaged on behalf of the Association comply with Agent's
+            minimum standards of professionalism. The online portal enables
+            third-party vendors to self-manage their business information,
+            including but not limited to W-9s and insurance certificates.
+            Notwithstanding the foregoing, the Board may direct Agent to engage
+            vendors which have not enrolled through the online portal and/or
+            which are not included on any list of ‘preferred’ vendors maintained
+            by Agent, provided that Association executes the standard CMA waiver
+            form.
+          </li>
+        </ol>
+      </li>
+      <li>
+        Owner's Assessments:
+        <ol type="1">
+          <li>
+            The Agent shall notify, when correctly informed, all Owners upon
+            their purchase of a lot or unit in the Development of due dates and
+            amounts of all assessments payable to the Association. If a special
+            assessment is levied or there is any change in the normal payment of
+            assessments (including changes in amounts), the Agent shall make a
+            reasonable effort to notify in advance all Owners of such change.
+          </li>
+          <li>
+            Collection of past due accounts will be handled in accordance with
+            the Declaration and By-Laws and with the guidelines to be formulated
+            by the Agent and Board of Directors. The accounts remaining
+            uncollected after implementation of normal administrative collection
+            procedures by Agent shall be brought to the attention of the Board
+            for action. In no event shall Agent be held liable for failure to
+            collect said past due sums. As an effort to reduce delinquency,
+            Agent shall assess a Five Dollar ($5.00) Delinquency Administration
+            Fee to the delinquent Owner .. If a homeowner’s account becomes
+            sixty (60) or more days past due, then CMA shall prepare a
+            delinquency notice and charge a processing fee to the delinquent
+            homeowner. Agent will coordinate collection procedures with the
+            attorney retained by the Association. If CMA is required to prepare
+            the documentation necessary to transfer an Owner’s balance to an
+            attorney or collection agency, then CMA shall charge a legal
+            preparation fee to the delinquent homeowner’s account.
+          </li>
+          <li>
+            Upon request from an Owner, closing attorney or other authorized
+            representative, Agent shall provide a closing letter which reflects
+            an accurate accounting of the Owner’s account, as well as any
+            charges that may be applicable to a buyer or seller upon the
+            transfer of title or refinance. In addition, this closing letter
+            will include other information that may affect this transfer
+            including, but not limited to, capital contributions, leasing
+            restrictions, utilities and legal fees. Agent may charge Owner its
+            customary and appropriate fee for such closing letter and related
+            services provided in connection with such transaction consistent
+            with any applicable law.
+          </li>
+        </ol>
+      </li>
+      <li>
+        General Administrative Matters:
+        <ol type="1">
+          <li>
+            The Manager will receive service requests from members of the
+            Association, consider these requests, and take appropriate actions
+            upon each. Complaints and service requests of a major nature shall
+            be brought to the attention of the Board with recommendations for
+            the Board to consider.
+          </li>
+          <li>
+            Upon discovery by the Manager of problem areas involving major
+            repairs to common areas, the Manager shall report the problem to the
+            Board and make recommendations for correction. If the problem is
+            beyond the expertise of the Manager or the scope of this Agreement,
+            the Manager will, on direction of the Board and at the expense of
+            the Association, call in an independent contractor to obtain cost
+            estimates and specifications.
+          </li>
+          <li>
+            The Agent will assist the board in monitoring the independent
+            contractors engaged by the Association under the following
+            stipulations:
+            <ol type="i">
+              <li>
+                Routine contract progress for work involving annual contracts
+                engaged in maintenance work shall be checked routinely by the
+                manager.
+              </li>
+              <li>
+                There may be occasions when contract work will exceed the
+                expertise of the Manager and Agent. Generally, such work
+                involves specifications and drawings that are prepared by
+                architects and engineers to cover the work and coordination of
+                the extensive work by many trades working in several areas of
+                the Development. In this case the Board may elect to obtain
+                contractor supervisory services from the architect or others.
+                Agent shall assist the Association with advice and counsel as
+                part of the management fee.
+              </li>
+              <li>
+                There may be times when the duties requested are beyond the
+                scope of this Agreement. If such services of the Agent are
+                required, the cost to the Association shall be One Hundred and
+                Fifty Dollars ($150.00) per hour; provided, however, Agent shall
+                provide written notice to the Association prior to providing any
+                services for which an hourly fee will be charged.
+              </li>
+              <li>
+                The Agent will accept written complaints from the Association
+                members about the contractor's performance. The Agent will
+                attempt to resolve any such complaints. Unresolved complaints
+                will be brought to the attention of the Board and to the
+                contractor involved.
+              </li>
+              <li>
+                The Agent will be furnished with a copy of the contract. The
+                Agent will assist the Board in interpretation of the terms and
+                conditions of the contract and will assist the Board as an
+                advisor in matters concerning the contract.
+              </li>
+              <li>
+                The Agent cannot accept legal or implied responsibility for the
+                performance of the contract.
+              </li>
+              <li>
+                Agent shall not be held liable for performance or workmanship of
+                third-party vendors.
+              </li>
+            </ol>
+          </li>
+          <li>
+            Annually, at such time as the Board requests in writing, the Agent
+            shall prepare a proposed operating budget setting forth in itemized
+            fashion a statement of the anticipated receipts and disbursements
+            for the next fiscal year based on the current assessments and
+            general condition of the Development. This budget, together with a
+            statement from the Agent, shall be submitted to the Board for
+            approval within thirty (30) days after written request from the
+            Board. This proposed budget may be amended and modified by the Board
+            prior to approval. Upon approval and adoption by the Association,
+            this budget will serve as the supporting document for the schedule
+            of assessments for the new fiscal year. It shall also constitute a
+            major control under which the Agent shall operate during the new
+            fiscal year and there shall be no substantial variances from the
+            budget without prior approval from the Board and the Agent.
+          </li>
+          <li>
+            The Agent shall report to the Board or its designee(s) any
+            architectural control violations and any other violations of the
+            Declaration, By-Laws and any Rules and Regulations of the
+            Association which are observed by Agent on visits to the community
+            and shall give notice of such violations to the responsible lot or
+            unit Owner. If violations cannot be resolved, the Agent will bring
+            unresolved violations to the Board.
+          </li>
+          <li>
+            Independent Contractor Relationship: Everything done by the Agent
+            under the provisions of this Agreement shall be done as an
+            independent contractor employed by the Association, and all
+            obligations or expenses incurred hereunder shall be for the account
+            on behalf and at the expense of the Association. Any payment to be
+            made by the Agent hereunder shall be for the account on behalf, and
+            at the expense, of the Association. Any payment to be made by the
+            Agent hereunder shall only be made out of such sums as are available
+            in the accounts of the Association as provided in Article VI,
+            Section B, subsection (2), or as may be provided by the Association.
+            The Agent shall not be obligated to make any advance to or for the
+            account of the Association, or to pay any sum except out of funds
+            held or provided as aforesaid, nor shall the Agent be obligated to
+            incur any liability or obligation for the account of the Association
+            without assurance from the Board that the necessary funds for the
+            discharge thereof will be provided.
+          </li>
+          <li>
+            Agent's Fees: The Management Fee which the Agent shall be entitled
+            to receive for services rendered by it for the first (1st) year
+            under this Agreement shall be payable monthly in advance. The
+            Management Fee may increase each year by up to five percent (5%),
+            and said increase is authorized by the existence of this Agreement
+            and by the Board approval of the Association’s annual operating
+            budget which includes said increase in Management Fees. The increase
+            in Management Fees shall not exceed five percent (5%) annually,
+            unless otherwise agreed to in writing by both parties. Agent shall
+            provide the Association with thirty (30) days written notice of such
+            increase. Such fee shall be paid as a recurring common expense of
+            the Association. The fee shall be due on the first (1st) day of each
+            month and shall be paid as a contracted, recurring expense of the
+            Association and may be electronically drafted from the Operating
+            Account.
+          </li>
+          <div class="bold">
+            Full-service Management with
+            <span class="dynamic-field">
+              {{virtual_manager_meetings_per_year_in_words}}
+              ({{virtual_manager_meetings_per_year}})
+            </span>
+            virtual and
+            <span class="dynamic-field"
+              >{{in_person_manager_meetings_per_year_in_words}}
+              ({{in_person_manager_meetings_per_year}})</span
+            >
+            in-person Manager {{meeting_text}} per year with
+            <span> {{additional_meeting}} </span> Manager
+            attendance to the Annual Meeting and
+            <span class="dynamic-field">
+              {{property_inspection_count_in_words}} ({{property_inspection_count}})
+            </span>
+            property {{drive_text}}
+            <span class="dynamic-field">
+              {{property_inspection_frequency}}</span
+            >.
+            <span class="dynamic-field"> ${{monthly_management_fee}} </span> per
+            month.
+            <span>
+              {% if fee_escalations %} {% for item in fee_escalations %}
+              <span class="">
+                The Management Fee shall increase to
+                <span class="dynamic-field"
+                  >${{ item.monthly_fee|floatformat:2|intcomma }}</span
+                >
+                per month effective
+                <span class="dynamic-field"
+                  >{{ item.start_month }} {{ item.start_year }}</span
+                >.
+              </span>
+              {% endfor %} {% endif %}
+            </span>
+
+           
+          </div>
+          <div class="bold">
+             See Exhibit “B” for a complete list of CMA’s possible ancillary
+            charges.
+          </div>
+          <div class="bold">
+            CMA reserves the right to adjust ancillary charges as
+            needed.
+          </div>
+          <li>
+            For restoration of Common Areas after Acts of God and other
+            insurable claims such as, without limitation, hurricanes, fire or
+            floods, the Association agrees to reimburse CMA five percent (5%) of
+            the total cost of the project for the additional administrative
+            burden CMA will incur in coordinating the repair and restoration
+            process by contractors engaged by the Association which CMA
+            reasonably determines will create additional administrative burdens.
+          </li>
+          <li>
+            CMA is not a landscape architect, architect or an engineer and does
+            not provide these types of professional services under this
+            Agreement. Notwithstanding anything to the contrary in this
+            Agreement, it is not CMA’s responsibility to determine whether the
+            height and location of the hedges, foliage, and/or other landscaping
+            on the property is in compliance with all federal, state and local
+            laws, ordinances, rules, regulations, and orders of any public
+            authority having jurisdiction over the property. CMA disclaims any
+            and all liability related to, arising out of or associated with the
+            height and/or location of any hedges, foliage, or landscaping on or
+            around the property and CMA will have no liability for claims or
+            lawsuits related to, arising out of , or associated with the height
+            and/or location of any hedges, foliage, or landscaping on or around
+            the property.
+          </li>
+          <li>
+            The Association acknowledges and agrees that it and/or Owners may
+            from time to time receive email contact or other communication from
+            CMA regarding topics including, but not limited to, discounts
+            obtained by CMA for various services which are being made available
+            to Owners, promotions being offered by CMA or services being offered
+            by CMA and/or affiliated or related companies or subsidiaries.
+          </li>
+          <li>
+            Expiration and Termination:
+            <ol type="i">
+              <li>
+                Upon the expiration or termination of this Agreement, both
+                parties shall account to each other with respect to all matters
+                outstanding as of the date of such expiration or termination
+                including, but not limited to, bills, obligations, and records.
+                The Association shall be responsible for any outstanding
+                obligations or liabilities which the Agent may have incurred
+                prior to the expiration or termination of this Agreement.
+              </li>
+              <li>
+                Agent agrees to turn over all records and all funds to the
+                Association or its designee within thirty (30) days of the
+                effective date of any termination of this Agreement. Agent may
+                retain sufficient funds to cover outstanding checks and
+                anticipated bank fees. Agent shall retain sufficient funds for
+                the Association’s final Ancillary Charges which shall be paid
+                within sixty (60) days of the termination date.
+              </li>
+            </ol>
+          </li>
+          <li>
+            Severability and Assignment:
+            <ol type="i">
+              <li>
+                This Agreement shall inure to the benefit of and constitute a
+                binding obligation upon the parties hereto, their respective
+                successors and assigns.
+              </li>
+              <li>
+                This Agreement shall constitute the entire Agreement between the
+                parties hereto, and no variance or modification thereof shall be
+                valid and enforceable except by another Agreement in writing
+                executed and approved in the same manner as this Agreement.
+              </li>
+              <li>
+                This Agreement may be executed by the parties hereto in separate
+                counterparts, each of which when taken together shall constitute
+                one and the same Agreement. This Agreement may be executed by
+                the parties hereto in one or more copies, each of which shall be
+                deemed an original and it shall not be necessary to account for
+                or produce more than one copy in making proof of this Agreement
+                or the terms hereof.
+              </li>
+              <li>
+                If any part of this Agreement shall be declared invalid or
+                unenforceable, either party shall have option to terminate this
+                Agreement by notice to the other party.
+              </li>
+              <li>
+                Agent shall not assign its interest under the Agreement except
+                in connection with the sale of all or substantially all of the
+                assets of its business.
+              </li>
+            </ol>
+          </li>
+          <li>
+            Notices: All notices hereunder shall be in writing and may be
+            delivered in person or by mail as follows:
+          </li>
+          <div style="display: flex; flex-direction: row; gap: 10px">
+            <div style="flex: 1">Agent:</div>
+            <div style="flex: 1">
+              <p style="margin: 0px">Community Management Associates, Inc.</p>
+              <p style="margin: 0px">30181 State Hwy. 59, Suite 3A</p>
+              <p style="margin: 0px">Loxley, AL 36551</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px">
+            <div style="flex: 1">Association Address:</div>
+            <div style="flex: 1">
+              <p
+                style="
+                  width: 15rem;
+                  border-bottom: 1px solid black;
+                  margin-bottom: 25px;
+                "
+              ></p>
+              <p
+                style="
+                  width: 15rem;
+                  border-bottom: 1px solid black;
+                  margin-bottom: 25px;
+                "
+              ></p>
+              <p
+                style="
+                  width: 15rem;
+                  border-bottom: 1px solid black;
+                  margin-bottom: 25px;
+                "
+              ></p>
+            </div>
+          </div>
+          <li>Insurance and Indemnification:</li>
+          <div>14.1 Insurance</div>
+          <ol type="i">
+            <li>
+              Agent shall maintain the following:
+              <ol type="1">
+                <li>
+                  Commercial Liability Insurance in the amount of One Million
+                  Dollars ($1,000,000.00) per occurrence and Two Million
+                  ($2,000,000.00) in the aggregate.
+                </li>
+                <li>
+                  Workers' Compensation Insurance. Said policy covers employees
+                  of Agent only and not those of the Association (in the event
+                  the Association engages employees).
+                </li>
+                <li>
+                  Excess liability to include Five Million ($5,000,000.00) per
+                  occurrence and aggregate.
+                </li>
+              </ol>
+            </li>
+            <li>
+              The Association shall maintain the following:
+              <ol type="1">
+                <li>
+                  The Association hereby agrees to maintain at all times and to
+                  provide evidence of the following insurance. Community
+                  Management Associates, Inc., shall be named as an additional
+                  insured on the Association’s general liability, directors and
+                  officer liability, fidelity insurance and excess liability.
+                  Association insurance shall apply as primary and
+                  non-contributing insurance before any other insurance or
+                  self-insurance, including deductible or retention maintained
+                  by or provided to Community Management Associates, Inc.
+                </li>
+                <li>
+                  A General Liability Insurance policy in the minimum amount of
+                  One Million Dollars ($1,000,000.00) per occurrence and Two
+                  Million ($2,000,000.00) in the aggregate.
+                </li>
+                <li>
+                  Directors and Officers Liability Insurance which provides
+                  coverage for Agent for wrongful acts committed at the express
+                  direction of the Board of Directors or, in the alternative,
+                  the Association shall indemnify Agent as provided in Section
+                  14.2 of this Agreement.
+                </li>
+                <li>
+                  Fidelity bond or insurance, which covers the Reserves and
+                  twenty-five percent (25%) of the Association’s annual budgeted
+                  income.
+                </li>
+                <li>
+                  Excess liability to include Five Million ($5,000,000.00) per
+                  occurrence and aggregate.
+                </li>
+                <li>
+                  Property insurance coverage as indicated by the Association
+                  Documents.
+                </li>
+                <li>
+                  Cyber insurance in the amount equal to the fidelity coverage.
+                </li>
+              </ol>
+            </li>
+          </ol>
+          <div>
+            Agent and the Association shall each provide prior written notice of
+            cancellation of any of the insurance and/or bonds referred to above.
+          </div>
+          <div>14.2 Indemnification of the Agent</div>
+          <div>
+            In the event the Association does not maintain insurance as provided
+            in Article 14.1 (ii) of this Agreement or in the event coverage is
+            declined, the Association shall indemnify the Agent, its affiliates,
+            and their shareholders, members, officers, directors and employees
+            (collectively, the “Agent Indemnitees’) against any and all
+            liability and expenses, including attorney's fees, reasonably
+            incurred by or imposed upon the Agent Indemnitees in connection with
+            any claim, action, suit, demand, subpoena, deposition, HUD complaint
+            or other proceeding (including settlement of any suit or proceeding,
+            if approved by the Board) to which the Agent Indemnitee may be a
+            party or in which either may become involved by reason of the
+            Agent's wrongful acts whether or not this Agreement shall be in
+            effect at the time such expenses are incurred; provided such
+            indemnification shall not extend to any action, suit, or other
+            proceeding arising in connection with any gross negligence
+            (provided, however, any wrongful acts committed at the express
+            direction of the Board shall not be considered gross negligence for
+            purposes of this subparagraph), willful misconduct, or bad faith of
+            the Agent; and provided, further, as a condition to this indemnity,
+            the Agent shall provide the Association with prompt notice of any
+            claim, demand, loss, subpoena, or action against the Agent
+            Indemnitee by reason of which the Association may have liability to
+            the Agent Indemnitee under this indemnity.
+          </div>
+          <div>14.3 Indemnification of Association</div>
+          <div>
+            The Association hereby agrees to maintain at all times and to
+            provide evidence of insurance. Coverage for CMA as an insured shall
+            apply as primary and non-contributing insurance before any other
+            insurance or self-insurance, including any deductible or retention
+            maintained by or provided to CMA. Agent shall indemnify the
+            Association against any and all expenses, including attorney’s fees
+            reasonably incurred by or imposed upon the Association in connection
+            with any action or suit or other proceeding, including any
+            settlement thereof, to which the Association may be a party to as a
+            result of Agent’s fraud, bad faith, gross misconduct, or gross
+            negligence.
+          </div>
+          <li>
+            Agent shall maintain on behalf of the Association all office
+            records, books and accounts and other Association records in a
+            manner satisfactory to the Board, which records shall be subject to
+            examination by the Board at any time. Subject to the terms of the
+            Mississippi Nonprofit Code and the By-Laws, members shall be
+            entitled to inspect at any time during normal business hours’ other
+            books and records except for communications designated as protected
+            by the attorney-client privilege.
+          </li>
+          <li>
+            Upon any termination of this Agreement, Agent shall, if
+            requested by the Association, provide the Association or its
+            designee an electronic database of all data related to the
+            Association at no charge. Any such database will be compatible with
+            Agent’s accounting software but may not be compatible with other
+            software.
+          </li>
+        </ol>
+      </li>
+    </ol>
+    <div class="security-disclaimer underline">SECURITY DISCLAIMER.</div>
+    <div>
+      CMA shall not in any way be considered an insurer or guarantor of security
+      within property. Neither shall CMA be held liable for any loss, or damage
+      by reason of failure to provide adequate security nor for ineffectiveness
+      of security measures undertaken. The Board of Directors on behalf of the
+      Association, Owners and occupants, tenants, guests and invitees, as
+      applicable, acknowledge that CMA does not represent or warrant that any
+      fire protection, burglar alarm systems, access control systems, perimeter
+      walls or fencing, patrol, smoke, burglary, theft, hold-up or otherwise,
+      nor that fire protection, burglar alarm system, access control systems,
+      perimeter walls of fencing, patrol services, surveillance equipment,
+      monitoring devices or other security systems will provide the detection or
+      protection for which the system is designed or intended. The Board of
+      Directors on behalf of the Association, each Owner and occupant of any
+      dwelling and each tenant, guest and invitee of an Owner, as applicable,
+      acknowledges and understand that CMA is not an insurer and that each Owner
+      and occupant of any unit/lot and each tenant, guest and invitee of any
+      Owner assumes all risks for loss or damage to persons, to unit/lots and to
+      contents of unit/lots and further acknowledges that CMA has made no
+      representations or warranties nor has the Association, any Owner,
+      occupant, tenant, guest, or invitee relied upon any representations or
+      warranties, expressed or implied, including any warranty of
+      merchantability or fitness for any particular purpose, relative to any
+      fire protection, burglar alarm systems, access control systems, perimeter
+      walls or fencing, patrol services, surveillance equipment, monitoring
+      devices or other security systems or services recommended or installed or
+      any security measures undertaken with the property.
+    </div>
+    <div>
+      IN WITNESS HEREOF, the parties hereto have set their hands and seals the
+      day and year first written above.
+    </div>
+    <div style="margin: 3rem 0" class="dynamic-field">{{association_name}}</div>
+    <div>
+      By: _____________________________ &nbsp;&nbsp;&nbsp; Date:
+      __________________
+    </div>
+    <div>Print Name: _______________________________________________</div>
+    <div style="margin-top: 3rem">
+      COMMUNITY MANAGEMENT ASSOCIATES, INC.<br />Firm # H-19777
+    </div>
+    <!-- Placeholder for signature image, replace with actual path if available -->
+    <div>
+      <img
+        src="https://cma-production-bucket.s3.amazonaws.com/media/template_image/image2.jpg"
+        alt="CMA Signature Placeholder"
+        style="width: 250px"
+      />
+    </div>
+    <div class="page-break">
+      Michele Richards, PCAM<br />COO<br />Agent # 272502
+    </div>
+    <div style="text-align: center; margin-bottom: 3rem">EXHIBIT "A"</div>
+    <div class="page-break">
+      <ol type="i">
+        <li>
+          Emergency Procedures:
+          <div>Dial 800-522-6314; listen to instructions.</div>
+          <div>
+            This phone number is available twenty-four (24) hours a day, seven
+            (7) days a week.
+          </div>
+          <div>
+            The person on-call for emergencies will be contacted by the
+            answering service and will respond to your page as soon as possible.
+            The Association is responsible for all invoices that are generated
+            from this service.
+          </div>
+        </li>
+      </ol>
+    </div>
+    <img
+      src="https://cma-production-bucket.s3.amazonaws.com/media/template_image/exhibit_b_copy.jpg"
+      alt="exhibit-image"
+      class="exhibit-image"
+    />
+  </body>
+</html>

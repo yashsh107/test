@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      font-size: 12pt;
+      line-height: 1.6;
+      margin: 50px;
+    }
+    h1, h2 {
+      text-align: center;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-weight: bold;
+      margin-top: 30px;
+      font-size: 14pt;
+      text-transform: uppercase;
+    }
+    .sub-section {
+      margin-left: 20px;
+    }
+    .signature-block {
+      margin-top: 50px;
+    }
+    .article {
+      margin-top: 20px;
+    }
+    .page-break {
+      page-break-after: always;
+    }
+  </style>
+</head>
+<body>
+
+<h1>STATE OF ALABAMA</h1>
+<h2>COUNTY OF {{ county }}</h2>
+
+<h2>MANAGEMENT AGREEMENT</h2>
+<p><strong>Financial Only Contract</strong></p>
+
+<p>THIS AGREEMENT made and entered into this {{ agreement_date }}, by and between <strong>{{ association_name }}</strong>, an Alabama nonprofit corporation (hereinafter called the "Association"), and <strong>COMMUNITY MANAGEMENT ASSOCIATES, INC.</strong>, a Georgia Corporation (hereinafter called the "Agent" or "CMA").</p>
+
+<p><strong>WITNESSETH</strong></p>
+<p>For and in consideration of the mutual covenants and benefits provided for herein and for other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged by the parties hereto, the parties do hereby agree as follows:</p>
+
+<p class="section-title">ARTICLE I: Definitions</p>
+<div class="sub-section">
+  <p><strong>A.</strong> The term "Association" shall mean its successors and assigns, acting on behalf of the owners in accordance with the Documents filed on record for {{ association_name }}.</p>
+  <p><strong>B.</strong> The term "Board of Directors" or "Board" shall mean the Board of Directors of the Association.</p>
+  <p><strong>C.</strong> The term "Documents" shall mean the recorded Declaration, Articles, By-Laws, Alabama Nonprofit Corporation Act, and other legal documents related to the Association and Development.</p>
+  <p><strong>D.</strong> The term "Development" shall mean the development known as {{ development_name }} located in the State of Alabama, County of {{ county }}, consisting of ___ units.</p>
+  <p><strong>E.</strong> The term "Owner" shall mean any person described in the Documents as being the owner of record of any lot or unit.</p>
+  <p><strong>F.</strong> The term "Agent" shall be Community Management Associates, Inc. (CMA), and its employees.</p>
+</div>
+
+<p class="section-title">ARTICLE II: Appointment</p>
+<p>The Association hereby appoints, and the Agent hereby accepts appointment, on the terms and conditions hereafter provided, as exclusive Management Agent of the Association.</p>
+
+<p class="section-title">ARTICLE III: Terms of this Agreement</p>
+<div class="sub-section">
+  <p><strong>A.</strong> This Agreement shall become effective on {{ agreement_date }} and shall continue for a twelve (12) month term unless terminated as provided.</p>
+  <p><strong>B.</strong> Either party may terminate the Agreement with or without cause by giving thirty (30) days prior written notice to the other. A $250 offboarding fee applies.</p>
+  <p><strong>C.</strong> All books, records, and correspondence concerning the Association shall be property of the Association.</p>
+</div>
+
+<p class="section-title">ARTICLE IV: General Responsibility of Agent</p>
+<p>Agent shall cooperate with the Board in financial management only. Extra services outside this scope will be billed at $150/hour with prior notice.</p>
+
+<p class="section-title">ARTICLE V: General Responsibilities of Association</p>
+<p>All onsite employees and physical maintenance responsibilities remain with the Association.</p>
+
+<p class="section-title">ARTICLE VI: Employees of Agent</p>
+<p>Agent hires its own staff and provides insurance coverage including $250,000 employee dishonesty bond for those handling Association funds.</p>
+
+<p class="section-title">ARTICLE VII: Management of the Development</p>
+<div class="sub-section">
+  <p><strong>A. General Matters:</strong> Agent office hours, holiday list, and emergency contact protocol are specified.</p>
+  <p><strong>B. Monies of the Association:</strong> Agent provides monthly financials, segregates funds, manages reports, assists auditors, and cooperates on external accounts.</p>
+  <p><strong>C. Expenses and Liabilities:</strong> Bills and wages are managed by Agent when funds are available. Penalty responsibility depends on notification timelines.</p>
+  <p><strong>D. Owner’s Assessments:</strong> Agent handles collection, notices, delinquency actions, and transfer letters for closings.</p>
+  <p><strong>E. Administrative Matters:</strong> Annual budget preparation, Board approvals, and support for audits included.</p>
+</div>
+
+<p class="section-title">ARTICLE VIII: Insurance and Indemnification</p>
+<p>Insurance requirements for both parties include liability, fidelity, excess liability, D&O, cyber insurance, and indemnification clauses for legal protections.</p>
+
+<p class="section-title">ARTICLE IX: Expiration and Termination</p>
+<p>All records and funds must be returned within 30 days of termination. Ancillary charges must be paid within 60 days.</p>
+
+<p class="section-title">ARTICLE X: Severability and Assignment</p>
+<p>The agreement binds successors. Modifications require written consent. Agreement may be executed in counterparts and terminated if parts are invalid.</p>
+
+<p class="section-title">ARTICLE XI: Notices</p>
+<p>All notices shall be in writing and delivered personally or by mail to designated contacts at CMA and the Association.</p>
+
+<p class="section-title">ARTICLE XII: Security Disclaimer</p>
+<p>CMA is not liable for loss due to failure of fire/burglary/access systems. No warranties implied. Responsibility remains with Owners and Association.</p>
+
+<p class="section-title">SIGNATURES</p>
+<div class="signature-block">
+  <p><strong>{{ association_name }}</strong></p>
+  <p>By: __________________________</p>
+  <p>Date: ________________________</p>
+  <p>Print Name: ____________________________</p>
+</div>
+
+<div class="signature-block">
+  <p><strong>COMMUNITY MANAGEMENT ASSOCIATES, INC.</strong></p>
+  <p>By: Michele Richards, PCAM</p>
+  <p>Title: COO</p>
+  <p>Date: ________________________</p>
+</div>
+
+</body>
+</html>

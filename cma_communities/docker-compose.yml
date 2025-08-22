@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  web:
+    image: cma_backend  # Use the image you built
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cma_container
+    restart: always
+    env_file:
+      - .env.prod
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: bitnami/postgresql:latest
+    restart: always
+    env_file:
+      - .env.prod
+    environment:
+      - POSTGRESQL_USERNAME=${DB_USER}
+      - POSTGRESQL_PASSWORD=${DB_PASSWORD}
+      - POSTGRESQL_DATABASE=${DB_NAME}
+      - POSTGRESQL_POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/bitnami/postgresql
+
+volumes:
+  postgres_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /mnt/postgresql/data
+      o: bind
+
+  # nginx:
+  #   image: nginx:latest
+  #   ports:
+  #     - "80:80"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf
+  #   depends_on:
+  #     - web    
